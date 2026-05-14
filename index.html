@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBOL - Electric Basic Layout</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login Screen -->
+    <div id="login-container" class="overlay">
+        <div class="login-box">
+            <div class="logo">⚡</div>
+            <h1>EBOL</h1>
+            <p class="subtitle">Electric Basic Layout</p>
+            <div class="input-group">
+                <input type="text" id="login-id" placeholder="ID Pegawai">
+                <input type="password" id="login-pass" placeholder="Password">
+                <button onclick="checkLogin()">Login</button>
+            </div>
+            <p id="error-msg" class="error"></p>
+        </div>
+    </div>
+
+    <!-- Main App Content -->
+    <div id="main-app" class="hidden">
+        <header>
+            <div class="brand">
+                <span class="bolt">⚡</span>
+                <div>
+                    <h2>EBOL</h2>
+                    <small>Electric Basic Layout</small>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+        </header>
+
+        <main class="container">
+            <!-- Form Tambah Barang -->
+            <section class="card form-section">
+                <h3>Tambah Lokasi Pemasangan Baru</h3>
+                <div class="form-grid">
+                    <input type="text" id="item-name" placeholder="Nama Barang/Komponen">
+                    <select id="category">
+                        <option value="" disabled selected>Kategori</option>
+                        <option value="Electric">Electric</option>
+                        <option value="Avionic">Avionic</option>
+                    </select>
+                    <select id="aircraft-type">
+                        <option value="" disabled selected>Tipe Pesawat</option>
+                        <option value="CN235">CN235</option>
+                        <option value="NC212">NC212</option>
+                    </select>
+                    <input type="text" id="frame-loc" placeholder="Frame Location">
+                    <input type="text" id="stringer-loc" placeholder="Stranger Location">
+                    <input type="text" id="ref-drawing" placeholder="Referensi Gambar Drawing">
+                    <div class="upload-area">
+                        <label for="file-upload">Upload Foto Produk:</label>
+                        <input type="file" id="file-upload" accept="image/*">
+                    </div>
+                    <button class="btn-save" onclick="saveToCloud()">Simpan ke Cloud Folder</button>
+                </div>
+            </section>
+
+            <!-- Filter Section -->
+            <section class="filter-section">
+                <input type="text" id="search-filter" placeholder="Cari Nama/Frame..." onkeyup="applyFilter()">
+                <select id="filter-aircraft" onchange="applyFilter()">
+                    <option value="all">Semua Pesawat</option>
+                    <option value="CN235">CN235</option>
+                    <option value="NC212">NC212</option>
+                </select>
+                <select id="filter-category" onchange="applyFilter()">
+                    <option value="all">Semua Kategori</option>
+                    <option value="Electric">Electric</option>
+                    <option value="Avionic">Avionic</option>
+                </select>
+            </section>
+
+            <!-- Storage Display -->
+            <div id="cloud-storage" class="storage-grid">
+                <!-- Data will appear here -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="image-modal" class="modal" onclick="this.style.display='none'">
+        <img id="modal-img" src="" alt="Full View">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
